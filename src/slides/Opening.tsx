@@ -12,19 +12,21 @@ const word = {
 export default function Opening() {
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <KenBurns src={summit} position="52% 40%" from={1.0} to={1.16} duration={30} />
+      <KenBurns src={summit} position="52% 78%" from={1.0} to={1.12} duration={30} />
       {/* readability + mood */}
       <div className="absolute inset-0 bg-gradient-to-b from-midnight/50 via-midnight/10 to-midnight" />
       <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_52%_34%,rgba(217,164,65,.28),transparent_70%)] mix-blend-screen" />
       <div className="vignette" />
+      {/* soft shade behind the title block so every line stays readable on the bright sky */}
+      <div className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-midnight via-midnight/70 to-transparent" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-[14vh] text-center sm:pb-[13vh]">
-        <motion.p className="eyebrow mb-5 sm:mb-7" initial={{ opacity: 0, letterSpacing: "0.6em" }} animate={{ opacity: 1, letterSpacing: "0.35em" }} transition={{ duration: 1.6, ease, delay: 0.2 }}>
+        <motion.p className="eyebrow mb-5 !text-[#F6D48A] [text-shadow:0_1px_3px_rgba(5,8,16,.95),0_0_18px_rgba(5,8,16,.9)] sm:mb-7 sm:!text-sm" initial={{ opacity: 0, letterSpacing: "0.6em" }} animate={{ opacity: 1, letterSpacing: "0.35em" }} transition={{ duration: 1.6, ease, delay: 0.2 }}>
           A University Presentation
         </motion.p>
 
         <h1 className="font-display leading-[0.95]">
-          <motion.span custom={0} variants={word} initial="hidden" animate="show" className="block text-[clamp(1.1rem,2.6vw,2rem)] font-medium uppercase tracking-[0.42em] text-cream/90">
+          <motion.span custom={0} variants={word} initial="hidden" animate="show" className="block text-[clamp(1.1rem,2.6vw,2rem)] font-semibold uppercase tracking-[0.42em] text-white [text-shadow:0_2px_4px_rgba(5,8,16,.9),0_0_26px_rgba(5,8,16,.85)]">
             The Power of
           </motion.span>
           <span className="mt-3 block text-[clamp(2.6rem,8.4vw,7.6rem)] font-semibold uppercase tracking-[0.02em] sm:mt-4">
