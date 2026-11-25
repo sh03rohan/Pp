@@ -42,7 +42,7 @@ export default function WhatIs({ step, setStep }: SlideProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Dark, rainy world */}
-      <KenBurns src={rainRoad} position="50% 60%" imgClassName="saturate-[.55] brightness-[.6]" duration={30} />
+      <KenBurns src={rainRoad} position="50% 60%" duration={30} />
       <div className="absolute inset-0 bg-[#0b1426]/45" />
       <Rain active={!positive} />
 
@@ -50,13 +50,22 @@ export default function WhatIs({ step, setStep }: SlideProps) {
       <motion.div
         className="absolute inset-0"
         initial={false}
-        animate={{ clipPath: positive ? "circle(150% at 72% 48%)" : "circle(0% at 72% 48%)" }}
-        transition={{ duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
+        animate={{ opacity: positive ? 1 : 0 }}
+        transition={{ duration: positive ? 1.5 : 0.9, ease: "easeInOut" }}
       >
         <KenBurns src={goldenRays} position="50% 55%" duration={30} />
         <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/35 to-transparent" />
-        <div className="rays absolute left-[72%] top-[40%] h-[160vmax] w-[160vmax] -translate-x-1/2 -translate-y-1/2 opacity-70 mix-blend-screen" />
+        <div className="rays absolute left-[72%] top-[40%] h-[130vmax] w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-70" />
       </motion.div>
+      {/* burst of light that spreads from the sun when hope is chosen */}
+      <motion.div
+        key={positive ? "burst" : "idle"}
+        className="pointer-events-none absolute left-[72%] top-[42%] h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,240,200,.95)_0%,rgba(217,164,65,.55)_35%,transparent_68%)]"
+        initial={{ scale: 0.1, opacity: positive ? 1 : 0 }}
+        animate={{ scale: positive ? 3.2 : 0.1, opacity: 0 }}
+        transition={{ duration: 1.8, ease: [0.2, 0.7, 0.3, 1] }}
+        style={{ willChange: "transform, opacity" }}
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-midnight/40" />
       <Walker positive={positive} />
       <div className="vignette" />
@@ -90,10 +99,10 @@ export default function WhatIs({ step, setStep }: SlideProps) {
         <motion.div className="flex flex-col items-center justify-center md:items-end" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.3, ease, delay: 0.9 }}>
           <div className="relative w-full max-w-md">
             <motion.div
-              className="relative overflow-hidden rounded-[2rem] px-7 py-7 text-center backdrop-blur-xl sm:px-10 sm:py-10"
+              className="relative overflow-hidden rounded-[2rem] px-7 py-7 text-center sm:px-10 sm:py-10"
               initial={false}
               animate={{
-                backgroundColor: positive ? "rgba(24,36,59,.42)" : "rgba(14,22,38,.62)",
+                backgroundColor: positive ? "rgba(24,36,59,.72)" : "rgba(14,22,38,.82)",
                 borderColor: positive ? "rgba(217,164,65,.75)" : "rgba(190,208,235,.22)",
                 boxShadow: positive ? "0 0 70px rgba(217,164,65,.35), inset 0 0 40px rgba(217,164,65,.12)" : "0 20px 60px rgba(0,0,0,.45)",
               }}
@@ -109,9 +118,9 @@ export default function WhatIs({ step, setStep }: SlideProps) {
                   <motion.p
                     key={positive ? "p" : "n"}
                     className={`font-display text-[clamp(1.7rem,3.6vw,3rem)] italic leading-tight ${positive ? "gold-text" : "text-[#d6dfec]"}`}
-                    initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -18, filter: "blur(8px)" }}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -18 }}
                     transition={{ duration: 0.7, ease }}
                   >
                     {positive ? "“I will try again.”" : "“I can't do this.”"}

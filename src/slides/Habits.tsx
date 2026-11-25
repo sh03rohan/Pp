@@ -62,9 +62,9 @@ function Step({ i, lit, current, onClick }: { i: number; lit: boolean; current: 
           </motion.span>
         </div>
         <motion.span
-          className="font-display text-[clamp(1.05rem,1.65vw,1.65rem)] font-semibold leading-[1.15]"
+          className="font-display text-[clamp(1.05rem,1.65vw,1.65rem)] font-semibold leading-[1.15] text-white"
           initial={false}
-          animate={{ opacity: lit ? 1 : 0.22, color: lit ? "#FFFFFF" : "#F5E6C8", filter: lit ? "blur(0px)" : "blur(5px)" }}
+          animate={{ opacity: lit ? 1 : 0, y: lit ? 0 : 8 }}
           transition={{ duration: 0.8, ease }}
         >
           {h.title}
@@ -96,7 +96,7 @@ export default function Habits({ step, setStep }: SlideProps) {
         <div className="relative mt-[6vh] hidden min-h-0 flex-1 md:block">
           {/* the glowing destination, above the last step */}
           <div className="pointer-events-none absolute grid place-items-center" style={{ left: `${X(4)}%`, width: `${COL_W}%`, bottom: `${H(4) + 4}%`, height: "24%" }}>
-            <motion.div className="rays absolute h-[520%] w-[520%] mix-blend-screen" initial={false} animate={{ opacity: done ? 0.95 : 0.2 + step * 0.1 }} transition={{ duration: 1.2 }} />
+            <motion.div className="rays absolute left-1/2 top-1/2 aspect-square w-[min(110vmin,900px)] -translate-x-1/2 -translate-y-1/2" initial={false} animate={{ opacity: done ? 0.95 : 0.2 + step * 0.1 }} transition={{ duration: 1.2 }} />
             <motion.div
               className="relative aspect-square h-full max-h-32 rounded-full bg-[radial-gradient(circle,#FFF4DA_0%,#F3CC7A_35%,#D9A441_62%,rgba(217,164,65,0)_72%)]"
               initial={false}
@@ -118,7 +118,7 @@ export default function Habits({ step, setStep }: SlideProps) {
           <motion.div
             className="pointer-events-none absolute h-5 w-5 rounded-full bg-[#FFF4DA] shadow-[0_0_24px_8px_rgba(217,164,65,.8)]"
             initial={false}
-            animate={{ left: `calc(${X(Math.max(step - 1, 0)) + COL_W / 2}% - 10px)`, bottom: `calc(${H(Math.max(step - 1, 0))}% + 24px)`, opacity: step > 0 ? 1 : 0 }}
+            animate={{ left: `calc(${X(Math.max(step - 1, 0)) + COL_W / 2}% - 10px)`, bottom: `calc(${H(Math.max(step - 1, 0))}% + 24px)`, opacity: step > 0 && !done ? 1 : 0 }}
             transition={{ duration: 1, ease }}
           />
 
@@ -135,7 +135,7 @@ export default function Habits({ step, setStep }: SlideProps) {
               <motion.li key={h.title} style={{ marginLeft: `${(4 - i) * 0}%` }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease, delay: 0.5 + i * 0.1 }}>
                 <button onClick={() => setStep(i + 1 === step ? i : i + 1)} className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-700 ${lit ? "border-gold/80 bg-gold/15 shadow-[0_0_30px_rgba(217,164,65,.25)]" : "border-cream/10 bg-navy/60"}`} style={{ width: `${70 + i * 7.5}%` }}>
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-display text-lg font-semibold ${lit ? "bg-gold text-midnight" : "bg-cream/5 text-cream/40"}`}>{i + 1}</span>
-                  <span className={`font-display text-base font-semibold leading-tight transition-all duration-700 ${lit ? "text-white" : "text-cream/25 blur-[3px]"}`}>{h.title}</span>
+                  <span className={`font-display text-base font-semibold leading-tight transition-all duration-700 ${lit ? "text-white opacity-100" : "text-white opacity-0"}`}>{h.title}</span>
                 </button>
               </motion.li>
             );

@@ -15,6 +15,15 @@ export default function Particles({ density = 1, className = "" }: { density?: n
     let w = 0, h = 0, raf = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let parts: P[] = [];
+    // one soft gold dot, drawn once and reused for every particle
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const sg = sprite.getContext("2d")!;
+    const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, "rgba(255,232,180,1)");
+    grad.addColorStop(0.35, "rgba(217,164,65,.55)");
+    grad.addColorStop(1, "rgba(217,164,65,0)");
+    sg.fillStyle = grad; sg.fillRect(0, 0, 32, 32);
 
     const spawn = (anywhere: boolean): P => ({
       x: Math.random() * w,
@@ -41,15 +50,11 @@ export default function Particles({ density = 1, className = "" }: { density?: n
         p.x += p.vx; p.y += p.vy; p.t += p.tw;
         if (p.y < -12) Object.assign(p, spawn(false));
         if (i >= shown) continue;
-        const alpha = p.a * (0.5 + 0.5 * Math.sin(p.t));
         const rr = p.r * 4;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
-        g.addColorStop(0, `rgba(255,232,180,${alpha})`);
-        g.addColorStop(0.35, `rgba(217,164,65,${alpha * 0.55})`);
-        g.addColorStop(1, "rgba(217,164,65,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.t));
+        ctx.drawImage(sprite, p.x - rr, p.y - rr, rr * 2, rr * 2);
       }
+      ctx.globalAlpha = 1;
       if (!reduce) raf = requestAnimationFrame(frame);
     };
     resize(); frame();

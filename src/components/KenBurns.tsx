@@ -23,7 +23,7 @@ export default function KenBurns({
         src={src}
         alt=""
         draggable={false}
-        className={`h-full w-full select-none object-cover ${imgClassName}`}
+        className={`h-full w-full select-none object-cover will-change-transform ${imgClassName}`}
         style={{ objectPosition: position }}
         initial={{ scale: from }}
         animate={{ scale: to }}

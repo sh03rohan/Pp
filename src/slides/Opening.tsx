@@ -5,8 +5,8 @@ import { presenter } from "../data/content";
 import { ease } from "./types";
 
 const word = {
-  hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
-  show: (i: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1.3, ease, delay: 0.5 + i * 0.16 } }),
+  hidden: { opacity: 0, y: 40 },
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 1.3, ease, delay: 0.5 + i * 0.16 } }),
 };
 
 export default function Opening() {

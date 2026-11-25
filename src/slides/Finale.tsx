@@ -28,8 +28,8 @@ export default function Finale() {
 
           <motion.blockquote
             className="mt-5 font-display text-[clamp(1.6rem,3.7vw,3.4rem)] font-medium leading-[1.18] text-white"
-            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.8, ease, delay: 0.6 }}
           >
             <span className="mr-1 font-display text-gold/70">“</span>You cannot always control what happens to you, but you can{" "}

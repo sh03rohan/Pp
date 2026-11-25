@@ -16,11 +16,19 @@ const SLIDES: React.ComponentType<SlideProps>[] = [Opening, WhatIs, WhyImportant
 const PARTICLES = [1, 0.45, 0.9, 0.35, 1, 1];
 const TOTAL = SLIDES.length;
 
+// Cinematic but light: the old slide fades to black quickly, then the new one
+// fades in. Only one slide is ever on screen, and only opacity/transform animate.
 const variants = {
-  enter: (d: number) => ({ opacity: 0, scale: 1.05, x: d * 60, filter: "blur(10px)" }),
-  center: { opacity: 1, scale: 1, x: 0, filter: "blur(0px)", transition: { duration: 1.15, ease } },
-  exit: (d: number) => ({ opacity: 0, scale: 0.97, x: d * -60, filter: "blur(6px)", transition: { duration: 0.85, ease } }),
+  enter: { opacity: 0, scale: 1.03 },
+  center: { opacity: 1, scale: 1, transition: { duration: 0.7, ease } },
+  exit: { opacity: 0, transition: { duration: 0.28, ease: "easeIn" as const } },
 };
+
+// Decode every photo once at start-up so no slide stutters the first time it appears.
+const photos = Object.values(import.meta.glob("./assets/img/*.jpg", { eager: true, import: "default" })) as string[];
+function preloadPhotos() {
+  photos.forEach((src) => { const img = new Image(); img.decoding = "async"; img.src = src; img.decode?.().catch(() => {}); });
+}
 
 function readHash() {
   const n = parseInt(location.hash.replace("#", ""), 10);
@@ -30,7 +38,6 @@ function readHash() {
 export default function App() {
   const [index, setIndex] = useState(readHash);
   const [step, setStep] = useState(0);
-  const [dir, setDir] = useState(1);
   const [showUI, setShowUI] = useState(true);
   const [notes, setNotes] = useState(false);
   const [isFs, setIsFs] = useState(false);
@@ -40,10 +47,9 @@ export default function App() {
 
   const go = useCallback((n: number, atEnd = false) => {
     if (n < 0 || n >= TOTAL) return;
-    setDir(n > index ? 1 : -1);
     setIndex(n);
     setStep(atEnd ? slides[n].steps : 0);
-  }, [index]);
+  }, []);
 
   const next = useCallback(() => {
     if (step < slides[index].steps) setStep(step + 1);
@@ -61,6 +67,13 @@ export default function App() {
   }, []);
 
   useEffect(() => { history.replaceState(null, "", `#${index + 1}`); }, [index]);
+  useEffect(() => { preloadPhotos(); }, []);
+  // Follow manual changes of the address (e.g. opening ...#4 jumps to slide 4)
+  useEffect(() => {
+    const onHash = () => { const n = readHash(); setIndex((cur) => { if (cur !== n) setStep(0); return n; }); };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   // Short landscape screens (phones held sideways): lay slides out on a taller
   // virtual canvas and scale it down, so nothing is cramped or hidden.
@@ -144,15 +157,14 @@ export default function App() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-midnight" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <AnimatePresence initial={false} custom={dir}>
+      <AnimatePresence initial={false} mode="wait">
         <motion.section
           key={index}
-          custom={dir}
           variants={variants}
           initial="enter"
           animate="center"
           exit="exit"
-          className="absolute inset-0"
+          className="absolute inset-0 will-change-[opacity,transform]"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${TOTAL}: ${slides[index].title}`}
         >

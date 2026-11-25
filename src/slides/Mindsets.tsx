@@ -23,14 +23,11 @@ function Side({ kind, selected, onSelect }: { kind: "neg" | "pos"; selected: boo
       transition={{ duration: 1.3, ease }}
       style={{ flexBasis: 0 }}
     >
-      <motion.div
-        className="absolute inset-0"
-        initial={false}
-        animate={{ filter: isNeg ? (selected ? "saturate(.45) brightness(.62)" : "saturate(.2) brightness(.32)") : (selected ? "saturate(1.05) brightness(.9)" : "saturate(.35) brightness(.38)") }}
-        transition={{ duration: 1.3, ease }}
-      >
+      <div className="absolute inset-0">
         <KenBurns src={isNeg ? rainStreet : goldenGrass} position={isNeg ? "50% 55%" : "60% 50%"} duration={34} parallax={isNeg ? 10 : 18} />
-      </motion.div>
+      </div>
+      {/* dim the side that is not selected (cheap opacity animation, no filters) */}
+      <motion.div className="absolute inset-0 bg-midnight" initial={false} animate={{ opacity: selected ? 0 : isNeg ? 0.5 : 0.68 }} transition={{ duration: 1.3, ease }} />
       {isNeg ? (
         <>
           <div className="absolute inset-0 bg-[#0a1630]/55" />
@@ -40,7 +37,7 @@ function Side({ kind, selected, onSelect }: { kind: "neg" | "pos"; selected: boo
         <>
           <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/20 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-l from-midnight/75 via-midnight/25 to-transparent md:from-midnight/70" />
-          <motion.div className="rays absolute right-[-30vmax] top-[-40vmax] h-[120vmax] w-[120vmax] mix-blend-screen" initial={false} animate={{ opacity: selected ? 0.8 : 0.15 }} transition={{ duration: 1.3 }} />
+          <motion.div className="rays absolute right-[-30vmax] top-[-40vmax] h-[120vmax] w-[120vmax]" initial={false} animate={{ opacity: selected ? 0.8 : 0.15 }} transition={{ duration: 1.3 }} />
         </>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-transparent to-midnight/70" />
