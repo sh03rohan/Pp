@@ -1,58 +1,61 @@
-# Physics in CSE — Interactive Presentation
+# The Power of Positive Thinking
 
-**Topic:** Importance and Applications of Physics in Computer Science and Engineering (CSE)
-4 speakers · 8 slides (2 per speaker) · about 2 minutes per speaker (8 minutes total)
+A cinematic, interactive 6-slide presentation (about 5 minutes).
 
-## How to open
-Double-click `index.html`. It opens in Chrome, Edge, Firefox or Safari.
-No internet and no server are needed. The fonts are included in the files.
+**Presenter:** Md. Sakibul Hasan Rohan · Roll 5458 · Batch 74B · World University of Bangladesh
 
-## Works on every screen
-- **Laptop, projector, desktop, landscape tablet:** the full 16:9 slide is scaled to fit the screen (best for presenting).
-- **Phone, portrait tablet, small window:** the layout switches automatically to one column. Each slide scrolls up and down, and the text stays large enough to read.
-- **Phone turned sideways:** a compact two-column layout.
-- Swipe left or right on a touch screen to change slides.
+## The quickest way to present
+
+Download **`presentation-offline.html`** and double-click it. It is one self-contained file (fonts and photos are inside), so it works offline in Chrome, Edge, Firefox or Safari.
 
 ## Controls
-| Action | Key / button |
+
+| Action | How |
 |---|---|
-| Next slide | → or Space or PageDown, or the **Next** button |
-| Previous slide | ← or PageUp, or the **‹** button |
-| First / last slide | Home / End |
-| Speaker notes + practice timer | **N** or the **Notes** button |
-| Fullscreen | **F** or the **⛶** button (the controls hide after 2.5 s when you don't move the mouse) |
-| Jump to a slide | Click a dot (the dots are grouped by speaker) |
+| Next (or next build) | `→`, `Space`, `Enter`, `Page Down`, or the gold ▸ button |
+| Previous | `←`, `Page Up`, `Backspace`, or ◂ |
+| First / last slide | `Home` / `End` |
+| Fullscreen | `F` or the ⛶ button |
+| Speaker notes + 5-minute timer | `N` or the notes button |
+| Jump to a slide | Click one of the six lines in the control bar |
+| Phone / tablet | Swipe left or right |
 
-## Who presents what
-| Speaker | Slides | Topic |
+The controls fade away while you present and come back when you move the mouse.
+
+## The six slides
+
+| # | Slide | Interaction |
 |---|---|---|
-| Habibullah Babar | 1–2 | Title and introduction · Physics + CSE: why they connect |
-| Shammy Sultana | 3–4 | Electricity: the power behind computers · Electronics: how computers understand electricity |
-| Hridoy Dhar | 5–6 | Light and waves (fiber optics + wireless) · Sensors and robots |
-| Sakibul Hasan Rohan | 7–8 | Quantum computing · Future technology and conclusion |
+| 1 | The Power of Positive Thinking | Cinematic opening with presenter details |
+| 2 | What Is Positive Thinking? | **Next** (or "Choose hope") turns the rainy scene into a golden sunrise and changes "I can't do this." into "I will try again." |
+| 3 | Why Is It Important? | Four benefits appear one by one |
+| 4 | Two Different Mindsets | **Next** (or the switch, or a click on either side) moves from the negative to the positive mindset |
+| 5 | How Can We Think Positively? | Each **Next** lights one step of the staircase (5 habits); you can also click a step |
+| 6 | Your Mindset Matters | Final quote, closing line and thank-you |
 
-## Interactive parts (try them before class)
-- **Slide 2:** click the 4 steps to light up each part of the computer.
-- **Slide 3:** move the Voltage and Resistance sliders. The current changes (I = V ÷ R), the charges speed up or slow down, and the light gets brighter or dimmer. Set Voltage to 0 and the computer turns OFF.
-- **Slide 4:** click the big ON/OFF switch, then click the 8 bit tiles (01000001 = "A").
-- **Slide 5:** type a short word (up to 5 letters) and click **Send**. It travels as light flashes.
-- **Slide 6:** move the box. The robot measures the echo and stops when the box is too close.
-- **Slide 7:** click **Measure**. Each click measures a new qubit and gives 0 or 1.
+On slides 2, 4 and 5, pressing **Next** first plays the slide's interaction, then moves on. **Previous** steps back the same way.
 
-## Changing names
-Names are in `js/notes.js` (the `SPEAKERS` list, used in the top bar and the notes panel) and in `index.html` (title slide and the "Thank You" card).
+The speaker script is in [`SCRIPT.md`](SCRIPT.md) and in the notes panel (`N`).
 
-## Speaker scripts
-- `speaker-scripts.pdf`: one page per speaker, ready to print.
-- `speaker-scripts.html` / `speaker-scripts.md`: the same scripts as a web page and as plain text.
-- If you change the scripts in `js/notes.js`, run `node tools/build-scripts.js` to update the HTML and Markdown files.
+## For developers
 
-## Files
+Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide icons.
+
+```bash
+npm install
+npm run dev            # local dev server
+npm run build          # dist/ (static site, works on GitHub Pages)
+npm run build:single   # dist-single/index.html (one offline file)
 ```
-index.html            the presentation
-css/style.css         design and animations
-js/main.js            navigation, notes panel, interactive demos
-js/notes.js           speaker scripts (one entry per slide)
-assets/fonts/         Inter font (SIL Open Font License)
-tools/build-scripts.js  rebuilds the script documents
-```
+
+- Slide content and scripts: `src/data/content.ts`
+- Slides: `src/slides/`
+- Shared visuals (particles, rain, cinematic background): `src/components/`
+- Colours (Midnight Gold): `tailwind.config.js`
+
+## Photo credits
+
+All photos are from [Unsplash](https://unsplash.com) and used under the Unsplash License:
+Mario von Rotz (mountain summit), Igor Karimov (rainy road), farfar (golden sunrise), Guillaume de Germain (arms raised), Jonny Gios (misty river), Liana S (light bulb; sun through grass), Tim Foster (sunrise hike), Jonas Smith (night street), Soroush Alavi (walking toward the sunrise).
+
+Fonts: Playfair Display and Inter (SIL Open Font License).
