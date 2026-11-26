@@ -8,7 +8,7 @@ import WhyImportant from "./slides/WhyImportant";
 import Mindsets from "./slides/Mindsets";
 import Habits from "./slides/Habits";
 import Finale from "./slides/Finale";
-import { slides } from "./data/content";
+import { slides, team } from "./data/content";
 import { pointerX, pointerY } from "./hooks/parallax";
 import { ease, SlideProps } from "./slides/types";
 
@@ -192,7 +192,7 @@ export default function App() {
         <div className="hidden min-w-0 items-baseline gap-3 font-sans sm:flex">
           <span className="font-display text-2xl text-gold">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-sm text-cream/50">/ {String(TOTAL).padStart(2, "0")}</span>
-          <span className="ml-2 hidden truncate text-sm text-cream/60 lg:inline">{slides[index].title}</span>
+          <span className="ml-2 hidden truncate text-sm text-cream/60 lg:inline">{team.members[slides[index].speaker].name}</span>
         </div>
 
         <div
@@ -256,10 +256,11 @@ function NotesPanel({ index, onClose }: { index: number; onClose: () => void }) 
         <button onClick={onClose} aria-label="Close notes" className="grid h-8 w-8 place-items-center rounded-full text-cream/60 hover:bg-cream/10 hover:text-cream"><X className="h-4 w-4" /></button>
       </div>
       <div className="overflow-y-auto px-5 py-4">
+        <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-midnight">Speaker: {team.members[s.speaker].name}</p>
         <p className="font-display text-xl text-white">{s.title}</p>
         <p className="mt-3 text-[17px] leading-relaxed text-cream/90">{s.script}</p>
         <p className="mt-4 rounded-xl bg-gold/10 px-3 py-2 text-sm text-gold"><span className="font-semibold">Action:</span> {s.cue}</p>
-        <p className="mt-3 text-xs text-cream/45">{words} words · about {Math.round((words / 110) * 60)} seconds · whole talk ≈ 5 minutes</p>
+        <p className="mt-3 text-xs text-cream/45">{words} words · about {Math.round((words / 110) * 60)} seconds · {team.members[s.speaker].short}: {team.members[s.speaker].part} · whole talk ≈ 5 minutes</p>
       </div>
       <div className="flex items-center gap-2 border-t border-cream/10 px-5 py-3">
         <span className={`mr-auto font-display text-2xl tabular-nums ${secs >= 300 ? "text-[#ff8f7a]" : secs >= 270 ? "text-gold" : "text-white"}`}>{mm}<span className="ml-1 text-sm text-cream/40">/ 5:00</span></span>

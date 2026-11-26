@@ -2,7 +2,12 @@
 
 A cinematic, interactive 6-slide presentation (about 5 minutes).
 
-**Presenter:** Md. Sakibul Hasan Rohan · Roll 5458 · Batch 74B · World University of Bangladesh
+**Presenters:** Hridoy Dhar (Roll 5442) and Md. Sakibul Hasan Rohan (Roll 5458) · Batch 74B · World University of Bangladesh
+
+| Speaker | Slides |
+|---|---|
+| Hridoy Dhar | 1–3: opening, what positive thinking is, why it is important |
+| Md. Sakibul Hasan Rohan | 4–6: two mindsets, five habits, final message |
 
 ## The quickest way to present
 

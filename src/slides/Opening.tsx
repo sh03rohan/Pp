@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import KenBurns from "../components/KenBurns";
 import summit from "../assets/img/summit.jpg";
-import { presenter } from "../data/content";
+import { team } from "../data/content";
 import { ease } from "./types";
 
 const word = {
@@ -41,14 +41,20 @@ export default function Opening() {
           A small change in mindset can change everything.
         </motion.p>
 
-        <motion.div className="mt-9 flex flex-col items-center gap-2 sm:mt-12" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease, delay: 2.1 }}>
-          <p className="text-[clamp(1rem,1.6vw,1.25rem)] font-semibold tracking-wide text-white">{presenter.name}</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-cream/75 sm:text-sm">
-            <span>Roll: <span className="text-cream">{presenter.roll}</span></span>
+        <motion.div className="mt-7 flex flex-col items-center gap-2 sm:mt-9" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease, delay: 2.1 }}>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-gold/90 sm:text-[11px]">Presented by</p>
+          <div className="mt-1 flex flex-col items-center gap-3 sm:flex-row sm:gap-0">
+            {team.members.map((m, i) => (
+              <div key={m.roll} className={`px-6 text-center sm:px-9 ${i > 0 ? "sm:border-l sm:border-gold/40" : ""}`}>
+                <p className="text-[clamp(1rem,1.6vw,1.3rem)] font-semibold tracking-wide text-white">{m.name}</p>
+                <p className="mt-0.5 text-[13px] text-cream/75 sm:text-sm">Roll: <span className="text-cream">{m.roll}</span></p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-cream/75 sm:text-sm">
+            <span>Batch: <span className="text-cream">{team.batch}</span></span>
             <span className="h-1 w-1 rounded-full bg-gold" />
-            <span>Batch: <span className="text-cream">{presenter.batch}</span></span>
-            <span className="h-1 w-1 rounded-full bg-gold" />
-            <span>{presenter.university}</span>
+            <span>{team.university}</span>
           </div>
         </motion.div>
       </div>

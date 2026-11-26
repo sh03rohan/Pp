@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import KenBurns from "../components/KenBurns";
 import sunriseWalk from "../assets/img/sunrise-walk.jpg";
-import { presenter } from "../data/content";
+import { team } from "../data/content";
 import { ease } from "./types";
 
 const closing = ["Think Positive.", "Stay Strong.", "Keep Moving Forward."];
@@ -61,8 +61,8 @@ export default function Finale() {
       >
         <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] italic text-cream">Thank you</p>
         <div className="my-1 h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent" />
-        <p className="text-sm font-semibold tracking-wide text-white sm:text-base">{presenter.name}</p>
-        <p className="text-[12px] text-cream/65 sm:text-[13px]">Roll {presenter.roll} · Batch {presenter.batch} · {presenter.university}</p>
+        <p className="text-sm font-semibold tracking-wide text-white sm:text-base">{team.members.map((m) => m.name).join("  &  ")}</p>
+        <p className="text-[12px] text-cream/65 sm:text-[13px]">Roll {team.members.map((m) => m.roll).join(" & ")} · Batch {team.batch} · {team.university}</p>
       </motion.div>
     </div>
   );
