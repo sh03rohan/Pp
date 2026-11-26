@@ -13,7 +13,7 @@ export default function Particles({ density = 1, className = "" }: { density?: n
     const ctx = c.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, raf = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let parts: P[] = [];
     // one soft gold dot, drawn once and reused for every particle
     const sprite = document.createElement("canvas");

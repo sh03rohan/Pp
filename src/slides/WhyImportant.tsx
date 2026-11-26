@@ -4,6 +4,7 @@ import confidence from "../assets/img/confidence.jpg";
 import calm from "../assets/img/calm.jpg";
 import idea from "../assets/img/idea.jpg";
 import climb from "../assets/img/climb.jpg";
+import Rays from "../components/Rays";
 import { ease } from "./types";
 
 const benefits = [
@@ -18,8 +19,8 @@ export default function WhyImportant() {
     <div className="absolute inset-0 overflow-hidden">
       {/* atmosphere: deep navy with a warm light source above */}
       <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_-10%,#18243B_0%,#0B1020_60%)]" />
-      <div className="absolute left-1/2 top-[-30vh] h-[80vh] w-[80vw] -translate-x-1/2 rounded-full bg-gold/15 blur-[120px]" />
-      <div className="rays absolute left-1/2 top-[-20vh] h-[140vmax] w-[140vmax] -translate-x-1/2 -translate-y-1/2 opacity-25" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_0%,rgba(217,164,65,.22),transparent_70%)]" />
+      <Rays className="absolute left-1/2 top-[-6vh] aspect-square w-[min(150vmin,1400px)] -translate-x-1/2 -translate-y-1/2 opacity-40" />
 
       <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col px-6 pb-[14vh] pt-[10vh] sm:px-[5vw]">
         <div className="text-center">
@@ -52,12 +53,12 @@ export default function WhyImportant() {
                 transition={{ duration: 6, ease: "easeOut", delay: 0.75 + i * 0.22 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/45 to-midnight/35" />
-              <div className="absolute inset-0 bg-[#D9A441]/20 mix-blend-soft-light" />
+              <div className="absolute inset-0 bg-[#D9A441]/[.07]" />
               <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-gold/0 transition-all duration-500 group-hover:ring-gold/60 group-hover:shadow-[inset_0_0_60px_rgba(217,164,65,.25)]" />
 
               <div className="relative flex h-full flex-col justify-between p-3.5 sm:p-6">
                 <div className="flex items-start justify-between">
-                  <span className="font-display text-xl text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,.7)] sm:text-3xl">{b.n}</span>
+                  <span className="font-display text-xl text-cream [text-shadow:0_2px_10px_rgba(0,0,0,.7)] sm:text-3xl">{b.n}</span>
                   <span className="floaty grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-[#f1c978] to-[#b8842a] text-midnight shadow-[0_8px_30px_rgba(217,164,65,.55)] sm:h-14 sm:w-14" style={{ animationDelay: `${i * 0.6}s` }}>
                     <b.icon className="h-5 w-5 sm:h-7 sm:w-7" strokeWidth={2.1} />
                   </span>

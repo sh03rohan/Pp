@@ -13,7 +13,7 @@ export default function Rain({ active = true, intensity = 1, className = "" }: {
     const ctx = c.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, raf = 0, level = activeRef.current ? 1 : 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1; // rain streaks look the same at 1x and cost far less
     let drops: Drop[] = [];
     const make = (top: boolean): Drop => ({
       x: Math.random() * (w + 200) - 100,

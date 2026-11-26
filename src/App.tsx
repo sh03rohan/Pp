@@ -19,9 +19,9 @@ const TOTAL = SLIDES.length;
 // Cinematic but light: the old slide fades to black quickly, then the new one
 // fades in. Only one slide is ever on screen, and only opacity/transform animate.
 const variants = {
-  enter: { opacity: 0, scale: 1.03 },
-  center: { opacity: 1, scale: 1, transition: { duration: 0.7, ease } },
-  exit: { opacity: 0, transition: { duration: 0.28, ease: "easeIn" as const } },
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.6, ease: "easeOut" as const } },
+  exit: { opacity: 0, transition: { duration: 0.25, ease: "easeIn" as const } },
 };
 
 // Decode every photo once at start-up so no slide stutters the first time it appears.
@@ -164,7 +164,7 @@ export default function App() {
           initial="enter"
           animate="center"
           exit="exit"
-          className="absolute inset-0 will-change-[opacity,transform]"
+          className="absolute inset-0"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${TOTAL}: ${slides[index].title}`}
         >
@@ -175,7 +175,6 @@ export default function App() {
       </AnimatePresence>
 
       <Particles density={PARTICLES[index]} className="z-20" />
-      <div className="grain" />
 
       {/* progress */}
       <div className="absolute inset-x-0 top-0 z-50 h-[2px] bg-cream/10">

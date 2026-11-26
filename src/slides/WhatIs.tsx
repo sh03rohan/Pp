@@ -4,6 +4,7 @@ import KenBurns from "../components/KenBurns";
 import Rain from "../components/Rain";
 import rainRoad from "../assets/img/rain-road.jpg";
 import goldenRays from "../assets/img/golden-rays.jpg";
+import Rays from "../components/Rays";
 import { SlideProps, ease } from "./types";
 
 const points = [
@@ -21,7 +22,6 @@ function Walker({ positive }: { positive: boolean }) {
       initial={false}
       animate={{ left: positive ? "64%" : "30%" }}
       transition={{ duration: positive ? 5 : 1.4, ease: positive ? "easeInOut" : ease }}
-      style={{ filter: positive ? "drop-shadow(0 0 10px rgba(255,214,140,.7))" : "none" }}
     >
       <svg viewBox="0 0 40 90" className="h-full w-auto" aria-hidden>
         <g fill="#0B1020" stroke="#0B1020" strokeLinecap="round">
@@ -55,16 +55,15 @@ export default function WhatIs({ step, setStep }: SlideProps) {
       >
         <KenBurns src={goldenRays} position="50% 55%" duration={30} />
         <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/35 to-transparent" />
-        <div className="rays absolute left-[72%] top-[40%] h-[130vmax] w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-70" />
+        <Rays className="absolute left-[72%] top-[40%] aspect-square w-[min(170vmin,1600px)] -translate-x-1/2 -translate-y-1/2 opacity-80" />
       </motion.div>
       {/* burst of light that spreads from the sun when hope is chosen */}
       <motion.div
         key={positive ? "burst" : "idle"}
-        className="pointer-events-none absolute left-[72%] top-[42%] h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,240,200,.95)_0%,rgba(217,164,65,.55)_35%,transparent_68%)]"
+        className="pointer-events-none absolute left-[72%] top-[42%] h-[40vmin] w-[40vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,240,200,.95)_0%,rgba(217,164,65,.55)_35%,transparent_68%)]"
         initial={{ scale: 0.1, opacity: positive ? 1 : 0 }}
-        animate={{ scale: positive ? 3.2 : 0.1, opacity: 0 }}
+        animate={{ scale: positive ? 5 : 0.1, opacity: 0 }}
         transition={{ duration: 1.8, ease: [0.2, 0.7, 0.3, 1] }}
-        style={{ willChange: "transform, opacity" }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-midnight/40" />
       <Walker positive={positive} />

@@ -15,9 +15,9 @@ export default function Finale() {
       <div className="absolute inset-0 bg-midnight/55 md:hidden" />
       {/* the final light bloom */}
       <motion.div
-        className="absolute left-[22%] top-[38%] h-[90vmax] w-[90vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,236,190,.55)_0%,rgba(217,164,65,.25)_30%,transparent_60%)] mix-blend-screen"
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: [0, 0.35, 0.8], scale: [0.6, 0.8, 1.05] }}
+        className="absolute left-[22%] top-[38%] h-[45vmax] w-[45vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,236,190,.55)_0%,rgba(217,164,65,.25)_30%,transparent_60%)]"
+        initial={{ opacity: 0, scale: 1.2 }}
+        animate={{ opacity: [0, 0.3, 0.6], scale: [1.2, 1.6, 2.1] }}
         transition={{ duration: 9, times: [0, 0.4, 1], ease: "easeInOut", delay: 1 }}
       />
       <div className="vignette" />

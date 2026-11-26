@@ -15,7 +15,7 @@ export default function Opening() {
       <KenBurns src={summit} position="52% 78%" from={1.0} to={1.12} duration={30} />
       {/* readability + mood */}
       <div className="absolute inset-0 bg-gradient-to-b from-midnight/50 via-midnight/10 to-midnight" />
-      <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_52%_34%,rgba(217,164,65,.28),transparent_70%)] mix-blend-screen" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_52%_34%,rgba(217,164,65,.16),transparent_70%)]" />
       <div className="vignette" />
       {/* soft shade behind the title block so every line stays readable on the bright sky */}
       <div className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-midnight via-midnight/70 to-transparent" />
@@ -30,8 +30,8 @@ export default function Opening() {
             The Power of
           </motion.span>
           <span className="mt-3 block text-[clamp(2.6rem,8.4vw,7.6rem)] font-semibold uppercase tracking-[0.02em] sm:mt-4">
-            <motion.span custom={1} variants={word} initial="hidden" animate="show" className="gold-sweep inline-block drop-shadow-[0_6px_40px_rgba(217,164,65,.35)]">Positive</motion.span>{" "}
-            <motion.span custom={2} variants={word} initial="hidden" animate="show" className="gold-sweep inline-block drop-shadow-[0_6px_40px_rgba(217,164,65,.35)]">Thinking</motion.span>
+            <motion.span custom={1} variants={word} initial="hidden" animate="show" className="gold-sweep inline-block">Positive</motion.span>{" "}
+            <motion.span custom={2} variants={word} initial="hidden" animate="show" className="gold-sweep inline-block">Thinking</motion.span>
           </span>
         </h1>
 

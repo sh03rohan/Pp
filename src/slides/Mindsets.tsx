@@ -4,6 +4,7 @@ import KenBurns from "../components/KenBurns";
 import Rain from "../components/Rain";
 import rainStreet from "../assets/img/rain-street.jpg";
 import goldenGrass from "../assets/img/golden-grass.jpg";
+import Rays from "../components/Rays";
 import { SlideProps, ease } from "./types";
 
 const negative = ["I can't do it.", "I always fail.", "This is too difficult."];
@@ -37,7 +38,7 @@ function Side({ kind, selected, onSelect }: { kind: "neg" | "pos"; selected: boo
         <>
           <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/20 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-l from-midnight/75 via-midnight/25 to-transparent md:from-midnight/70" />
-          <motion.div className="rays absolute right-[-30vmax] top-[-40vmax] h-[120vmax] w-[120vmax]" initial={false} animate={{ opacity: selected ? 0.8 : 0.15 }} transition={{ duration: 1.3 }} />
+          <Rays className="absolute right-[18%] top-[30%] aspect-square w-[min(150vmin,1400px)] -translate-y-1/2 translate-x-1/2" initial={false} animate={{ opacity: selected ? 0.85 : 0.15 }} transition={{ duration: 1.3 }} />
         </>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-transparent to-midnight/70" />
@@ -58,7 +59,7 @@ function Side({ kind, selected, onSelect }: { kind: "neg" | "pos"; selected: boo
           {quotes.map((q, i) => (
             <AnimatePresence key={q}>
               <motion.li
-                className={`font-display text-[clamp(1.3rem,3vw,2.6rem)] italic leading-tight ${isNeg ? "text-[#dfe6f1]" : "text-[#FFF4DA] drop-shadow-[0_0_24px_rgba(217,164,65,.55)]"}`}
+                className={`font-display text-[clamp(1.3rem,3vw,2.6rem)] italic leading-tight ${isNeg ? "text-[#dfe6f1]" : "text-[#FFF4DA] [text-shadow:0_0_24px_rgba(217,164,65,.55)]"}`}
                 initial={{ opacity: 0, x: isNeg ? -30 : 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.9, ease, delay: 0.6 + i * 0.15 }}
@@ -92,7 +93,7 @@ export default function Mindsets({ step, setStep }: SlideProps) {
       {/* Header + switch */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-center px-6 pt-[8vh] text-center">
         <motion.p className="eyebrow" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.2 }}>04 — The Choice</motion.p>
-        <motion.h2 className="mt-2 font-display text-[clamp(1.9rem,4.4vw,3.8rem)] font-semibold leading-[1.05] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,.6)]" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 0.35 }}>
+        <motion.h2 className="mt-2 font-display text-[clamp(1.9rem,4.4vw,3.8rem)] font-semibold leading-[1.05] text-white [text-shadow:0_4px_30px_rgba(0,0,0,.6)]" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 0.35 }}>
           Two Different <span className="gold-text italic">Mindsets</span>
         </motion.h2>
         <motion.p className="mt-2 max-w-xl text-[clamp(.85rem,1.4vw,1.15rem)] text-cream/85" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.1, delay: 0.55 }}>

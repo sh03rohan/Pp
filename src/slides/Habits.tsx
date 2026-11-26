@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Heart, BookOpen, HandHeart, Users, Footprints, Sparkles } from "lucide-react";
+import Rays from "../components/Rays";
 import { SlideProps, ease } from "./types";
 
 const habits = [
@@ -79,7 +80,7 @@ export default function Habits({ step, setStep }: SlideProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_85%_10%,rgba(217,164,65,.18),transparent_60%),radial-gradient(120%_90%_at_20%_100%,#18243B_0%,#0B1020_65%)]" />
-      <motion.div className="absolute right-[-10vmax] top-[-10vmax] h-[60vmax] w-[60vmax] rounded-full bg-gold blur-[140px]" initial={false} animate={{ opacity: 0.1 + step * 0.04 }} transition={{ duration: 1.2 }} />
+      <motion.div className="absolute inset-0 bg-[radial-gradient(55%_65%_at_88%_12%,rgba(217,164,65,.9),transparent_72%)]" initial={false} animate={{ opacity: 0.1 + step * 0.04 }} transition={{ duration: 1.2 }} />
 
       <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col px-6 pb-[14vh] pt-[9vh] sm:px-[5vw]">
         <div className="max-w-2xl">
@@ -96,7 +97,7 @@ export default function Habits({ step, setStep }: SlideProps) {
         <div className="relative mt-[6vh] hidden min-h-0 flex-1 md:block">
           {/* the glowing destination, above the last step */}
           <div className="pointer-events-none absolute grid place-items-center" style={{ left: `${X(4)}%`, width: `${COL_W}%`, bottom: `${H(4) + 4}%`, height: "24%" }}>
-            <motion.div className="rays absolute left-1/2 top-1/2 aspect-square w-[min(110vmin,900px)] -translate-x-1/2 -translate-y-1/2" initial={false} animate={{ opacity: done ? 0.95 : 0.2 + step * 0.1 }} transition={{ duration: 1.2 }} />
+            <Rays className="absolute left-1/2 top-1/2 aspect-square w-[min(110vmin,900px)] -translate-x-1/2 -translate-y-1/2" initial={false} animate={{ opacity: done ? 0.95 : 0.2 + step * 0.1 }} transition={{ duration: 1.2 }} />
             <motion.div
               className="relative aspect-square h-full max-h-32 rounded-full bg-[radial-gradient(circle,#FFF4DA_0%,#F3CC7A_35%,#D9A441_62%,rgba(217,164,65,0)_72%)]"
               initial={false}
